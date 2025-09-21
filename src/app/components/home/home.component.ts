@@ -1,16 +1,23 @@
+import { CommonModule } from '@angular/common';
 import { Component, computed, OnInit, signal } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [FormsModule, CommonModule, ReactiveFormsModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
 export class HomeComponent implements OnInit {
+  quantity = signal<number>(11);
+  price = signal<number>(5);
+  total:any;
   ngOnInit(): void {
     this.calc();
     this.calcSignals();
+    this.getTotal();
   }
+
   calc() {
     let a = 5;
     let b = 3;
@@ -31,4 +38,13 @@ export class HomeComponent implements OnInit {
     x.set(10);
     console.log(z());
   }
+  getTotal() {
+    this.total = computed(() => this.quantity() * this.price());
+  }
+
+  onQuantityChange(newQuanatity: number) {
+    this.quantity.set(newQuanatity);
+    this.getTotal();
+  }
+
 }

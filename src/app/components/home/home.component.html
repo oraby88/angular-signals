@@ -1,4 +1,6 @@
 
 <h1>Hello in my New Angular Project</h1>
 
-
+<input type="number" [(ngModel)]='quantity' />
+<button (click)="onQuantityChange(quantity())">change</button>
+<p>Quantity: {{ total }}</p>
